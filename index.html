@@ -55,6 +55,12 @@
                 renderer.setSize(window.innerWidth, window.innerHeight);
 
                 renderer.xr.enabled = true;
+
+                // Usar referencia tipo "local-floor" para que el origen XR esté a nivel del suelo.
+                if (renderer.xr.setReferenceSpaceType) {
+                    renderer.xr.setReferenceSpaceType('local-floor');
+                }
+
                 document.querySelector("#container").appendChild(renderer.domElement);
 
                 // Crear botón VR (¡ahora sí funciona!)

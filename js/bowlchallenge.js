@@ -55,10 +55,24 @@ function initBowling(passedRenderer = null) {
 	scene = new THREE.Scene();
 	scene.background = new THREE.Color(0.7, 0.7, 0.7);
 
+	// --- crear rig y cámara ---
+	var cameraRig = new THREE.Group();
+	scene.add(cameraRig);
+
 	camera = new THREE.PerspectiveCamera(CAMERA_FOV, window.innerWidth / window.innerHeight,
 			CAMERA_NEAR, CAMERA_FAR);
-	camera.position.set(0.0, 1.7, 5.0);
+
+	// Coloca la cámara a la altura del jugador, en coordenadas LOCALES del rig.
+	camera.position.set(0.0, 1.7, 0.0);
+	// Si antes usabas rotación para mirar hacia la pista, puedes inclinar la cámara localmente:
 	camera.rotation.x = -25.0 / 180.0 * Math.PI;
+
+	// Añadimos la cámara al rig:
+	cameraRig.add(camera);
+
+	// Posiciona el rig en el mundo donde quieres que esté el jugador.
+	// Antes tenías camera.position.z = 5; ahora mueve el rig.
+	cameraRig.position.set(0.0, 0.0, 5.0);
 
 	var ambient = new THREE.AmbientLight(0xffffff, 0.4);
 	scene.add(ambient);
