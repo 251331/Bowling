@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Bowling VR</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0"/>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #000;
+            font-family: Arial, sans-serif;
+        }
+
+        #startVR {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 18px 32px;
+            font-size: 22px;
+            font-weight: bold;
+            background: #0a84ff;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container"></div>
+
+    <button id="startVR">Iniciar VR</button>
+
+    <script src="js/ammo.js"></script>
+    <script src="js/three.js"></script>
+    <script src="js/GLTFLoader.js"></script>
+    <script src="js/scores.js"></script>
+    <script src="js/bowlphysics.js"></script>
+    <script src="js/bowlchallenge.js"></script>
+
+    <script type="module">
+        import { VRButton } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/webxr/VRButton.js";
+
+        let renderer;
+
+        function enableVR() {
+            try {
+                renderer = new THREE.WebGLRenderer({ antialias: true });
+                renderer.setPixelRatio(window.devicePixelRatio);
+                renderer.setSize(window.innerWidth, window.innerHeight);
+
+                renderer.xr.enabled = true;
+                document.querySelector("#container").appendChild(renderer.domElement);
+
+                // Crear botón VR (¡ahora sí funciona!)
+                document.body.appendChild(VRButton.createButton(renderer));
+
+            } catch (error) {
+                console.error("Error al activar VR:", error);
+            }
+        }
+
+        document.getElementById("startVR").onclick = () => {
+            document.getElementById("startVR").style.display = "none";
+            enableVR();
+
+            if (typeof initBowling === "function") {
+                initBowling(renderer);
+            }
+        };
+    </script>
+
+</body>
+</html>
